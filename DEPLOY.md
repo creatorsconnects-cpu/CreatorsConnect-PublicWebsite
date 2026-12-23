@@ -34,6 +34,9 @@ Then go to Vercel > your project > Settings > Environment Variables and add:
 
 Redeploy so the settings take effect, then send a test from the Contact page. Until `SMTP_PASS` is set, the forms tell visitors to email you instead and nothing is saved. Forms arrive only by email. No copy is kept on Vercel.
 
+## TikTok connection test
+`/app/tiktok-test` signs in with a TikTok sandbox account and shows its followers, videos and views once. Nothing is saved. TikTok returns people to `/app/social/callback`; both pages use `api/tiktok.js`. It needs two environment variables in Vercel (Production), copied from the sandbox in TikTok for Developers: `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET`. Redeploy after adding them. Never put them in this repository.
+
 ## 4. Verify the domain with TikTok
 TikTok for Developers > your app > URL properties > Verify.
 - **Domain (recommended):** add the text TikTok gives you as a TXT record in Hostinger's DNS, then press Verify.
